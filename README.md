@@ -169,6 +169,10 @@ console.log({
 
 It can also be handed to any library or function that accepts a `Console`-compatible object.
 
+## Browsers
+
+In a browser, `isotropic-console` is the browser's own console. The browser's developer tools decide how objects are displayed, so the options above have no effect.
+
 ## Contributing
 
 Please refer to [CONTRIBUTING.md](https://github.com/ibi-group/isotropic-console/blob/main/CONTRIBUTING.md) for contribution guidelines.

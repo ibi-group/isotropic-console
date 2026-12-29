@@ -17,6 +17,12 @@
         "lib"
     ],
     "homepage": "https://github.com/ibi-group/isotropic-console",
+    "imports": {
+        "#console": {
+            "browser": "./lib/web-console.js",
+            "default": "./lib/node-console.js"
+        }
+    },
     "keywords": [
         "console",
         "debug",
