@@ -1,5 +1,30 @@
 # isotropic-console Changelog
 
+## 0.5.0 - 2026-12-29
+
+### Breaking changes
+
+**Some properties are printed in a different order.** `isotropic-natural-sort` `~0.10.0` treats the hyphen in a name like `file-2` as a separator and not as a minus sign. `file-2` is printed before `file-10` now, and `2026-01-15` before `2026-02-01`. This affects display only.
+
+#### Migration
+
+If you snapshot-test console output and your fixtures contain object keys like these, regenerate the snapshots.
+
+### Added
+
+**Works in browsers without extra configuration.** A bundler that builds for browsers uses the browser's own console, and it leaves out `node:console` and `node:process`. This is done with a subpath import named `#console` in `package.json`. Most bundlers support this without any configuration. Rollup needs the `browser` option of `@rollup/plugin-node-resolve`.
+
+A browser's console can't be configured, so the inspect options have no effect there.
+
+### Changed
+
+- Fixed the license link in the README. It pointed to a file that doesn't exist.
+- Recommends `node ^26.15.1` / `npm ^11.21.3`.
+
+### Internal
+
+- The `lint` script includes `package.json`.
+
 ## 0.4.1 - 2026-08-23
 
 ### Changed

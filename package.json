@@ -2,21 +2,27 @@
     "author": "Steven Olmsted <steven.olmsted@ibigroup.com>",
     "bugs": "https://github.com/ibi-group/isotropic-console/issues",
     "dependencies": {
-        "isotropic-natural-sort": "~0.9.1"
+        "isotropic-natural-sort": "~0.10.0"
     },
     "description": "A preconfigured Console with deep, sorted, unabridged inspection output",
     "devDependencies": {
-        "isotropic-dev-dependencies": "~0.5.0",
+        "isotropic-dev-dependencies": "~0.6.0",
         "test-console": "~2.0.0"
     },
     "engines": {
-        "node": "^26.7.0",
-        "npm": "^11.19.0"
+        "node": "^26.15.1",
+        "npm": "^11.21.3"
     },
     "files": [
         "lib"
     ],
     "homepage": "https://github.com/ibi-group/isotropic-console",
+    "imports": {
+        "#console": {
+            "browser": "./lib/web-console.js",
+            "default": "./lib/node-console.js"
+        }
+    },
     "keywords": [
         "console",
         "debug",
@@ -32,7 +38,7 @@
         "url": "git+https://github.com/ibi-group/isotropic-console.git"
     },
     "scripts": {
-        "lint": "eslint eslint.config.js lib test",
+        "lint": "eslint eslint.config.js lib package.json test",
         "posttest": "c8 -c ./node_modules/isotropic-dev-dependencies/config/c8.json check-coverage",
         "prepare": "node ./node_modules/isotropic-dev-dependencies/lib/install-git-hooks.js",
         "prepublishOnly": "npm test",
@@ -40,5 +46,5 @@
         "test": "c8 -c ./node_modules/isotropic-dev-dependencies/config/c8.json node --test"
     },
     "type": "module",
-    "version": "0.4.1"
+    "version": "0.5.0"
 }
